@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Brown background -->
+  <rect width="512" height="512" fill="#5C3215"/>
+  <!-- Hanger scaled to fill icon (original: 40×30 viewBox → 410×307.5, centered) -->
+  <g transform="translate(51, 102) scale(10.25)">
+    <!-- Hook + neck: tangent-continuous circular arc -->
+    <path
+      d="M 20 18 L 20 13 A 6 6 0 0 1 32 13 C 32 17 29 17 29 16"
+      stroke="white" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <!-- Arms: symmetric V, rounded shoulder joint -->
+    <path
+      d="M 2 27 L 20 18 L 38 27"
+      stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Bottom bar -->
+    <line x1="2" y1="27" x2="38" y2="27"
+      stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -22,8 +22,13 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'FITLY — Find exactly what fits you',
   description:
-    'Describe your body, your style, your needs. FITLY matches you to the right items — no scrolling, no guesswork.',
+    'Tell us your size, aesthetic, and fit — we match pieces that actually work for you.',
   manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'FITLY',
+  },
 }
 
 export const viewport: Viewport = {
@@ -31,7 +36,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#F5F4F2',
+  themeColor: '#5C3215',
 }
 
 export default function RootLayout({
