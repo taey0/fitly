@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper:  #F0ECE5;
+  --sand:   #E6DDD2;
+  --warm:   #DDD3C6;
+  --ink:    #1C1714;
+  --mid:    #6B6259;
+  --stone:  #9B9089;
+  --rule:   #D5CEC4;
+  --accent: #B8895A;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, 'Times New Roman', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+::-webkit-scrollbar { width: 0; height: 0; }
+* { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-page-enter { animation: fadeUp 0.3s ease both; }
