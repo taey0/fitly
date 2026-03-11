@@ -55,22 +55,28 @@ export default function ResultsPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen pb-24 animate-page-enter">
-      {/* Results header */}
+    <div className="flex flex-col min-h-screen pb-24">
+      {/* Results header — staggered entrance */}
       <header className="px-6 pt-8 pb-6 border-b border-rule">
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between mb-5 animate-content-up">
           <FitlyLogo />
           <Link
             href="/onboarding/body"
-            className="text-[10px] tracking-label uppercase text-stone font-medium font-sans hover:text-ink transition-colors"
+            className="text-[10px] tracking-label uppercase text-stone font-medium font-sans hover:text-ink transition-colors link-spring"
           >
             Refine
           </Link>
         </div>
-        <h1 className="font-serif text-[2rem] leading-snug text-ink">
+        <h1
+          className="font-serif text-[2rem] leading-snug text-ink animate-blur-in"
+          style={{ animationDelay: '80ms' }}
+        >
           {results.length} matched.
         </h1>
-        <p className="text-[13px] text-mid mt-1">
+        <p
+          className="text-[13px] text-mid mt-1 animate-content-up"
+          style={{ animationDelay: '160ms' }}
+        >
           Body, style, and fit.
         </p>
       </header>

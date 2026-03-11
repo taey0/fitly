@@ -9,13 +9,17 @@ interface ProductCardProps {
   index: number // 0-indexed, displayed as 01 02 03
 }
 
-// Editorial product card — large image, strong typography, no shadows
 export function ProductCard({ product, index }: ProductCardProps) {
   const indexLabel = String(index + 1).padStart(2, '0')
+  // Base delay per card: 130ms stagger (Alyx-style sequential entrance)
+  const base = index * 130
 
   return (
-    <article className="animate-fade-up" style={{ animationDelay: `${index * 100}ms` }}>
-      {/* Index label — editorial numbering */}
+    <article
+      className="animate-card-up"
+      style={{ animationDelay: `${base}ms` }}
+    >
+      {/* Index + price */}
       <div className="flex items-center justify-between mb-4 px-6">
         <span className="font-serif text-[12px] text-stone italic">{indexLabel}</span>
         <span className="text-[11px] tracking-label uppercase text-stone font-medium">
@@ -23,8 +27,11 @@ export function ProductCard({ product, index }: ProductCardProps) {
         </span>
       </div>
 
-      {/* Full-bleed product image */}
-      <div className="relative aspect-[3/4] bg-wash overflow-hidden mx-6">
+      {/* Image — subtle zoom-out reveal, offset slightly after card */}
+      <div
+        className="relative aspect-[3/4] bg-warm overflow-hidden mx-6 animate-image-reveal"
+        style={{ animationDelay: `${base + 60}ms` }}
+      >
         <Image
           src={product.image}
           alt={`${product.brand} ${product.name}`}
@@ -34,8 +41,11 @@ export function ProductCard({ product, index }: ProductCardProps) {
         />
       </div>
 
-      {/* Product identity */}
-      <div className="px-6 pt-5 pb-2">
+      {/* Brand + name */}
+      <div
+        className="px-6 pt-5 pb-2 animate-content-up"
+        style={{ animationDelay: `${base + 100}ms` }}
+      >
         <p className="text-[11px] tracking-label uppercase text-stone font-medium mb-1">
           {product.brand}
         </p>
@@ -44,9 +54,12 @@ export function ProductCard({ product, index }: ProductCardProps) {
         </h2>
       </div>
 
-      {/* Match reasons — in a sand block */}
+      {/* Match reasons */}
       {product.matchReasons.length > 0 && (
-        <div className="mx-6 mb-5 bg-sand px-4 py-4">
+        <div
+          className="mx-6 mb-5 bg-sand px-4 py-4 animate-content-up"
+          style={{ animationDelay: `${base + 140}ms` }}
+        >
           <ul className="space-y-2">
             {product.matchReasons.slice(0, 3).map((reason, i) => (
               <li key={i} className="flex items-start gap-2.5">
@@ -64,18 +77,21 @@ export function ProductCard({ product, index }: ProductCardProps) {
       )}
 
       {/* Actions */}
-      <div className="px-6 py-5 flex gap-3">
+      <div
+        className="px-6 py-5 flex gap-3 animate-content-up"
+        style={{ animationDelay: `${base + 180}ms` }}
+      >
         <a
           href={product.purchaseUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 flex items-center justify-center h-12 bg-ink text-paper text-[10px] tracking-label uppercase font-medium hover:opacity-90 transition-opacity"
+          className="flex-1 flex items-center justify-center h-12 bg-ink text-paper text-[10px] tracking-label uppercase font-medium btn-spring"
         >
           Buy now
         </a>
         <Link
           href={`/product/${product.id}`}
-          className="flex-1 flex items-center justify-center h-12 border border-rule text-ink text-[10px] tracking-label uppercase font-medium hover:border-ink transition-colors"
+          className="flex-1 flex items-center justify-center h-12 border border-rule text-ink text-[10px] tracking-label uppercase font-medium link-spring hover:border-ink transition-colors"
         >
           Details & stores
         </Link>

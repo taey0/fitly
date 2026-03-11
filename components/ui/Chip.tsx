@@ -15,8 +15,10 @@ export function Chip({ label, selected, onToggle, size = 'default' }: ChipProps)
       type="button"
       onClick={onToggle}
       className={cn(
-        'inline-flex items-center justify-center border transition-colors duration-150',
+        'inline-flex items-center justify-center border',
         'font-sans font-medium tracking-label uppercase leading-none',
+        // Spring tactile press — compresses on touch, springs back
+        'chip-spring',
         size === 'default' ? 'text-[10px] px-4 py-2.5' : 'text-[9px] px-3 py-2',
         selected
           ? 'border-accent bg-accent text-paper'
