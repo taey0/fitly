@@ -95,6 +95,8 @@ export interface Store {
   distance: string
   distanceKm: number
   hours: string
+  mapsUrl: string
+  storeUrl: string
   availableProductIds: string[]
   likelyAvailableProductIds: string[]
   coordinates: { lat: number; lng: number }

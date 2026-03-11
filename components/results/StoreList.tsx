@@ -17,7 +17,7 @@ export function StoreList({ stores, productId }: StoreListProps) {
 
   return (
     <div>
-      {stores.map((store, i) => {
+      {stores.map((store) => {
         const confirmed = isConfirmedAvailable(store, productId)
         return (
           <div
@@ -31,8 +31,29 @@ export function StoreList({ stores, productId }: StoreListProps) {
                 </p>
                 <p className="text-[12px] text-stone mt-0.5">{store.address}</p>
                 <p className="text-[12px] text-stone">{store.city}</p>
-                <p className="text-[11px] text-stone/60 mt-1.5">{store.hours}</p>
+                <p className="text-[11px] text-stone mt-1.5">{store.hours}</p>
+
+                {/* Action links */}
+                <div className="flex items-center gap-4 mt-2.5">
+                  <a
+                    href={store.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] tracking-label uppercase font-medium text-accent underline underline-offset-2"
+                  >
+                    Directions
+                  </a>
+                  <a
+                    href={store.storeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] tracking-label uppercase font-medium text-stone underline underline-offset-2"
+                  >
+                    Store info
+                  </a>
+                </div>
               </div>
+
               <div className="flex-shrink-0 text-right">
                 <p className="text-[13px] text-ink font-medium">{store.distance}</p>
                 <span
@@ -49,9 +70,6 @@ export function StoreList({ stores, productId }: StoreListProps) {
           </div>
         )
       })}
-
-      {/* Future expansion note — visible to devs, not users */}
-      {/* TODO: Wire store.coordinates to a map view and live inventory API */}
     </div>
   )
 }

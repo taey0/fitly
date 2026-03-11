@@ -1,14 +1,15 @@
 import { Product } from '../types'
 
-// Images use picsum.photos seeds for consistent placeholder imagery.
-// Replace with real CDN URLs for production.
+// Images: picsum.photos seeds for consistent placeholders.
+// Swap individual `image` fields with real brand CDN URLs when available.
 const img = (seed: string) => `https://picsum.photos/seed/${seed}/480/600`
 
 export const PRODUCTS: Product[] = [
-  // ─── Women's Tops ───────────────────────────────────────────────
+
+  // ─── Women's Tops ────────────────────────────────────────────────────────
   {
     id: 'w-top-001',
-    brand: 'Arket',
+    brand: 'ARKET',
     name: 'Relaxed Linen Shirt',
     price: 89,
     currency: 'USD',
@@ -24,8 +25,8 @@ export const PRODUCTS: Product[] = [
       'A beautifully proportioned linen shirt with an easy, relaxed silhouette. Effortless to wear, simple to style.',
     fitNotes:
       'Relaxed through the shoulders and chest. Slightly boxy. Size down for a more fitted look.',
-    purchaseUrl: 'https://www.arket.com',
-    storeIds: ['store-001', 'store-003'],
+    purchaseUrl: 'https://www.arket.com/en_usd/search?q=linen+shirt',
+    storeIds: ['store-003'],
   },
   {
     id: 'w-top-002',
@@ -44,8 +45,8 @@ export const PRODUCTS: Product[] = [
     description:
       'A sleek ribbed turtleneck that sits cleanly on the body. A wardrobe standard that earns its place.',
     fitNotes: 'Slim fit. True to size. Slight stretch for comfort.',
-    purchaseUrl: 'https://www.stories.com',
-    storeIds: ['store-001', 'store-002'],
+    purchaseUrl: 'https://www.stories.com/en_usd/search?q=ribbed+turtleneck',
+    storeIds: ['store-002'],
   },
   {
     id: 'w-top-003',
@@ -64,11 +65,11 @@ export const PRODUCTS: Product[] = [
     description:
       'A refined woven shirt with clean construction and a modern boxy cut. Works tucked or open.',
     fitNotes: 'Relaxed through the body. Clean shoulder line.',
-    purchaseUrl: 'https://www.cos.com',
-    storeIds: ['store-001', 'store-002', 'store-004'],
+    purchaseUrl: 'https://www.cos.com/en_usd/search.html?q=boxy+woven+shirt',
+    storeIds: ['store-001'],
   },
 
-  // ─── Women's Bottoms ────────────────────────────────────────────
+  // ─── Women's Bottoms ─────────────────────────────────────────────────────
   {
     id: 'w-btm-001',
     brand: 'Toteme',
@@ -87,8 +88,8 @@ export const PRODUCTS: Product[] = [
       'Precisely tailored wide-leg trousers with a strong, elevated silhouette. The kind of trouser that defines an outfit.',
     fitNotes:
       'Wide through the leg. High-rise waist. True to size. Lengthens the figure.',
-    purchaseUrl: 'https://www.toteme-studios.com',
-    storeIds: ['store-002', 'store-005'],
+    purchaseUrl: 'https://toteme-studios.com/en/search?q=wide+leg+trousers',
+    storeIds: ['store-005'],
   },
   {
     id: 'w-btm-002',
@@ -107,8 +108,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Straight-cut, high-waist jeans with a clean, unfussy silhouette. The right amount of structure.',
     fitNotes: 'High rise. Straight through hip and leg. True to size.',
-    purchaseUrl: 'https://www.stories.com',
-    storeIds: ['store-001', 'store-002'],
+    purchaseUrl: 'https://www.stories.com/en_usd/search?q=high+waist+straight+jeans',
+    storeIds: ['store-002'],
   },
   {
     id: 'w-btm-003',
@@ -127,11 +128,11 @@ export const PRODUCTS: Product[] = [
     description:
       'Polished slim trousers with subtle stretch. Move with you, look effortless doing it.',
     fitNotes: 'Slim, not tight. Mid-rise. Size up for more ease.',
-    purchaseUrl: 'https://www.filippa-k.com',
-    storeIds: ['store-003', 'store-005'],
+    purchaseUrl: 'https://www.filippa-k.com/en/search?q=slim+trousers',
+    storeIds: ['store-005'],
   },
 
-  // ─── Women's Dresses ────────────────────────────────────────────
+  // ─── Women's Dresses ─────────────────────────────────────────────────────
   {
     id: 'w-drs-001',
     brand: 'Mango',
@@ -149,8 +150,8 @@ export const PRODUCTS: Product[] = [
     description:
       'A fluid midi dress that moves beautifully. Understated femininity at a thoughtful price point.',
     fitNotes: 'Relaxed through the body. Falls below the knee. True to size.',
-    purchaseUrl: 'https://www.mango.com',
-    storeIds: ['store-001', 'store-002', 'store-003', 'store-004'],
+    purchaseUrl: 'https://shop.mango.com/us/women/dresses',
+    storeIds: ['store-004'],
   },
   {
     id: 'w-drs-002',
@@ -169,14 +170,14 @@ export const PRODUCTS: Product[] = [
     description:
       'An architectural wool dress with a precise asymmetric hem. Quietly distinctive.',
     fitNotes: 'Regular fit. Falls at mid-calf. True to size.',
-    purchaseUrl: 'https://www.cos.com',
-    storeIds: ['store-001', 'store-004'],
+    purchaseUrl: 'https://www.cos.com/en_usd/search.html?q=asymmetric+wool+dress',
+    storeIds: ['store-001'],
   },
 
-  // ─── Women's Outerwear ──────────────────────────────────────────
+  // ─── Women's Outerwear ───────────────────────────────────────────────────
   {
     id: 'w-out-001',
-    brand: 'Arket',
+    brand: 'ARKET',
     name: 'Oversized Wool Coat',
     price: 345,
     currency: 'USD',
@@ -192,14 +193,14 @@ export const PRODUCTS: Product[] = [
       'A clean, oversized wool coat that layers over everything without effort. The seasonless investment piece.',
     fitNotes:
       'Oversized cut. Size down for a still-relaxed look, stay true for a generous drape.',
-    purchaseUrl: 'https://www.arket.com',
-    storeIds: ['store-001', 'store-003'],
+    purchaseUrl: 'https://www.arket.com/en_usd/search?q=oversized+wool+coat',
+    storeIds: ['store-003'],
   },
 
-  // ─── Men's Tops ─────────────────────────────────────────────────
+  // ─── Men's Tops ──────────────────────────────────────────────────────────
   {
     id: 'm-top-001',
-    brand: 'Arket',
+    brand: 'ARKET',
     name: 'Oxford Shirt',
     price: 85,
     currency: 'USD',
@@ -214,8 +215,8 @@ export const PRODUCTS: Product[] = [
     description:
       'The oxford shirt done simply and properly. Clean collar, correct construction, dependable.',
     fitNotes: 'Regular fit. True to size. Comfortable across the shoulders.',
-    purchaseUrl: 'https://www.arket.com',
-    storeIds: ['store-001', 'store-003'],
+    purchaseUrl: 'https://www.arket.com/en_usd/search?q=oxford+shirt+men',
+    storeIds: ['store-003'],
   },
   {
     id: 'm-top-002',
@@ -234,8 +235,8 @@ export const PRODUCTS: Product[] = [
     description:
       'A refined merino crewneck with clean structure and excellent drape. Works everywhere.',
     fitNotes: 'Regular fit. Slightly shaped. True to size.',
-    purchaseUrl: 'https://www.cos.com',
-    storeIds: ['store-001', 'store-002', 'store-004'],
+    purchaseUrl: 'https://www.cos.com/en_usd/search.html?q=merino+crewneck+sweater',
+    storeIds: ['store-001'],
   },
   {
     id: 'm-top-003',
@@ -254,8 +255,8 @@ export const PRODUCTS: Product[] = [
     description:
       'An easy linen-blend shirt with excellent texture. Wear open over a tee or buttoned alone.',
     fitNotes: 'Relaxed fit. Works open or closed.',
-    purchaseUrl: 'https://nn07.com',
-    storeIds: ['store-003', 'store-005'],
+    purchaseUrl: 'https://nn07.com/search?q=linen+shirt',
+    storeIds: ['store-005'],
   },
   {
     id: 'm-top-004',
@@ -274,11 +275,11 @@ export const PRODUCTS: Product[] = [
     description:
       'A perfectly weighted sweatshirt with a clean, unfussy silhouette. Looks better with time.',
     fitNotes: 'Relaxed fit. True to size for comfort; size up for oversized.',
-    purchaseUrl: 'https://www.sunflower.dk',
-    storeIds: ['store-004', 'store-005'],
+    purchaseUrl: 'https://www.sunflower.dk/en/search?q=classic+sweatshirt',
+    storeIds: ['store-005'],
   },
 
-  // ─── Men's Bottoms ──────────────────────────────────────────────
+  // ─── Men's Bottoms ───────────────────────────────────────────────────────
   {
     id: 'm-btm-001',
     brand: 'A.P.C.',
@@ -297,8 +298,8 @@ export const PRODUCTS: Product[] = [
       'The benchmark slim jean. Raw selvedge denim that breaks in beautifully over years of wear.',
     fitNotes:
       'Slim through the thigh, straight at the leg. Mid-rise. Size up one for easier break-in.',
-    purchaseUrl: 'https://www.apc.fr',
-    storeIds: ['store-002', 'store-005'],
+    purchaseUrl: 'https://www.apc.fr/en_us/search?q=new+cure+jean',
+    storeIds: ['store-005'],
   },
   {
     id: 'm-btm-002',
@@ -318,8 +319,8 @@ export const PRODUCTS: Product[] = [
       'A relaxed tailored trouser that sits between casual and smart. Highly versatile, highly wearable.',
     fitNotes:
       'Relaxed through the seat and thigh, tapered at the ankle. Sits slightly high.',
-    purchaseUrl: 'https://nn07.com',
-    storeIds: ['store-003', 'store-005'],
+    purchaseUrl: 'https://nn07.com/search?q=marco+trouser',
+    storeIds: ['store-005'],
   },
   {
     id: 'm-btm-003',
@@ -336,14 +337,14 @@ export const PRODUCTS: Product[] = [
     colors: ['beige', 'olive', 'brown'],
     materials: ['cotton'],
     description:
-      'A generously cut chino with a relaxed, borrowed-from-someone-else feel. Considered and unhurried.',
+      "A generously cut chino with a relaxed, borrowed-from-someone-else feel. Considered and unhurried.",
     fitNotes:
       'Wide through the leg. Natural waist. Size down one for relaxed, not baggy.',
-    purchaseUrl: 'https://www.ourlegacy.se',
-    storeIds: ['store-004', 'store-005'],
+    purchaseUrl: 'https://www.ourlegacy.com/search?q=borrowed+chino',
+    storeIds: ['store-005'],
   },
 
-  // ─── Men's Outerwear ────────────────────────────────────────────
+  // ─── Men's Outerwear ─────────────────────────────────────────────────────
   {
     id: 'm-out-001',
     brand: 'COS',
@@ -362,8 +363,8 @@ export const PRODUCTS: Product[] = [
       'A technical overshirt built for real wear. Structured, weatherproof, understated.',
     fitNotes:
       'Regular fit. Works as a light layer over tees or shirts. True to size.',
-    purchaseUrl: 'https://www.cos.com',
-    storeIds: ['store-001', 'store-002', 'store-004'],
+    purchaseUrl: 'https://www.cos.com/en_usd/search.html?q=technical+overshirt',
+    storeIds: ['store-001'],
   },
   {
     id: 'm-out-002',
@@ -382,7 +383,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Folk's signature jacket — thoughtfully constructed, effortless to put on and keep wearing.",
     fitNotes: 'Relaxed fit. Room to layer beneath. True to size.',
-    purchaseUrl: 'https://www.folkclothing.com',
-    storeIds: ['store-004', 'store-005'],
+    purchaseUrl: 'https://folkclothing.com/pages/search-results-page?q=assembly+jacket',
+    storeIds: ['store-005'],
   },
 ]
