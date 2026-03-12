@@ -4,16 +4,19 @@ import Link from 'next/link'
 import { useProfile } from '@/lib/context/ProfileContext'
 import { FitlyLogo } from '@/components/ui/Logo'
 import { SplashScreen } from '@/components/ui/SplashScreen'
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 
 export default function WelcomePage() {
   const { hasCompletedOnboarding, isHydrated } = useProfile()
   const [splashDone, setSplashDone] = useState(false)
+  // useCallback keeps the reference stable across re-renders (isHydrated changes),
+  // preventing the SplashScreen useEffect from resetting its timers.
+  const handleSplashDone = useCallback(() => setSplashDone(true), [])
 
   return (
     <>
       {/* Splash overlays on top; page renders beneath so it's ready when splash fades */}
-      <SplashScreen onDone={() => setSplashDone(true)} />
+      <SplashScreen onDone={handleSplashDone} />
 
       <main
         className="flex flex-col h-screen"
