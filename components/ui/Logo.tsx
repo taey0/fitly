@@ -1,11 +1,17 @@
-// FITLY logo — clean hanger mark, brand dark-brown on transparent
+// FITLY logo — hanger mark
 //
-// Construction:
-//   Hook: SVG arc command (A) = mathematically perfect circle, not a bezier approximation
-//         Semicircle (~180°) + small inward tip curl → clearly reads as a hook, not an oval
-//         Neck-to-arc transition is tangent-continuous (G1 smooth) by geometry
-//   Body: symmetric V-arms + horizontal bar, strokeLinejoin="round" for soft shoulder
-//   All endpoints: strokeLinecap="round" for soft finishes
+// Page: brand brown (#5C3215) stroke on transparent — no background square
+// Icon: same shape, white stroke on #5C3215 square → see /app/icon.svg
+//
+// viewBox 100 × 78  (hanger centered, symmetric about x=50)
+//   Shoulder: (50, 58)
+//   Neck:     straight up (50,58)→(50,34)
+//   Hook arc: radius 19, center (69,34) [directly right of neck top → tangent = up]
+//             CW from (50,34) over top (69,15) to (88,34) — perfect semicircle
+//             distance 50→88 = 38 = 2×19 ✓
+//   Tip curl: cubic bezier (88,34)→(75,48) — hook opening faces lower-right
+//   Arms:     symmetric about x=50 → (6,72) and (94,72)
+//   Bar:      (6,72)→(94,72)
 
 interface LogoProps {
   size?: 'sm' | 'default' | 'lg'
@@ -15,44 +21,34 @@ interface LogoProps {
 export function FitlyLogo({ size = 'default', showWordmark = true }: LogoProps) {
   const dims: Record<string, { w: number; h: number; fs: string }> = {
     sm:      { w: 22, h: 17, fs: '10px' },
-    default: { w: 30, h: 22, fs: '11px' },
-    lg:      { w: 44, h: 33, fs: '15px' },
+    default: { w: 30, h: 23, fs: '11px' },
+    lg:      { w: 44, h: 34, fs: '15px' },
   }
   const { w, h, fs } = dims[size]
-
-  // viewBox: 40 wide × 30 tall
-  // Shoulder junction: (20, 18)
-  // Neck top / arc start: (20, 13)  — neck is 5 units tall
-  // Arc: radius 6, center (26,13), sweeps clockwise from (20,13) to (32,13) over the top
-  //   → tangent at (20,13) is straight UP = seamless neck→arc join
-  //   → tangent at (32,13) is straight DOWN = seamless arc→tip join
-  // Tip: small downward curl from (32,13) to (29,16) = hook opening clearly visible
-  // Arms: (2,27) and (38,27) — perfectly symmetric about x=20
-  // Bar: (2,27) to (38,27)
 
   return (
     <div className="flex items-center gap-2.5">
       <svg
         width={w}
         height={h}
-        viewBox="0 0 40 30"
+        viewBox="0 0 100 78"
         fill="none"
         aria-hidden="true"
       >
-        {/* Hook + neck — one continuous smooth path */}
+        {/* Neck + Hook arc + tip curl */}
         <path
-          d="M 20 18 L 20 13 A 6 6 0 0 1 32 13 C 32 17 29 17 29 16"
+          d="M 50 58 L 50 34 A 19 19 0 0 1 88 34 C 88 39 84 43 81 42"
           stroke="#5C3215"
-          strokeWidth="2.6"
+          strokeWidth="6.5"
           strokeLinecap="round"
           fill="none"
         />
 
-        {/* Arms — symmetric V, round join at shoulder */}
+        {/* Arms — symmetric V, rounded shoulder */}
         <path
-          d="M 2 27 L 20 18 L 38 27"
+          d="M 6 72 L 50 58 L 94 72"
           stroke="#5C3215"
-          strokeWidth="2.6"
+          strokeWidth="6.5"
           strokeLinecap="round"
           strokeLinejoin="round"
           fill="none"
@@ -60,9 +56,9 @@ export function FitlyLogo({ size = 'default', showWordmark = true }: LogoProps) 
 
         {/* Bar */}
         <line
-          x1="2" y1="27" x2="38" y2="27"
+          x1="6" y1="72" x2="94" y2="72"
           stroke="#5C3215"
-          strokeWidth="2.6"
+          strokeWidth="6.5"
           strokeLinecap="round"
         />
       </svg>

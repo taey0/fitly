@@ -55,7 +55,7 @@ export default function ReviewPage() {
     .join(', ')
 
   return (
-    <div className="flex flex-col min-h-screen animate-page-enter">
+    <div className="flex flex-col min-h-screen">
       <OnboardingHeader step={4} backHref="/onboarding/fit" />
 
       <div className="flex-1 pb-32 overflow-y-auto">

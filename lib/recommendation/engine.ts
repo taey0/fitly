@@ -1,37 +1,18 @@
-import { ClothingType, ProductCategory, ScoredProduct, UserProfile } from '../types'
+import { ScoredProduct, UserProfile } from '../types'
 import { PRODUCTS } from '../data/products'
-
-// Maps ClothingType values to ProductCategory for filtering
-const CLOTHING_TO_CATEGORY: Record<ClothingType, ProductCategory> = {
-  tshirt: 'top',
-  shirt: 'top',
-  sweater: 'top',
-  jacket: 'outerwear',
-  coat: 'outerwear',
-  dress: 'dress',
-  skirt: 'bottom',
-  trousers: 'bottom',
-  shorts: 'bottom',
-  jeans: 'bottom',
-  jumpsuit: 'dress',
-}
 
 export function getRecommendations(profile: UserProfile): ScoredProduct[] {
   const { body, style, fit } = profile
-
-  // Derive allowed categories from clothing type selection
-  const allowedCategories =
-    style.clothingTypes.length > 0
-      ? [...new Set(style.clothingTypes.map((t) => CLOTHING_TO_CATEGORY[t]))]
-      : null
 
   const eligible = PRODUCTS.filter((p) => {
     // Gender filter — body.gender is '' when unset
     if (body.gender) {
       if (p.gender !== body.gender && p.gender !== 'unisex') return false
     }
-    // Clothing category filter
-    if (allowedCategories && !allowedCategories.includes(p.category)) return false
+    // Precise subcategory filter — "shorts" must match shorts, not trousers
+    if (style.clothingTypes.length > 0) {
+      if (!style.clothingTypes.includes(p.subcategory)) return false
+    }
     // Budget filter
     if (style.budgetMin > 0 || style.budgetMax > 0) {
       if (p.price < style.budgetMin || p.price > style.budgetMax) return false

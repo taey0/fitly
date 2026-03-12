@@ -71,7 +71,7 @@ export default function BodyPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen animate-page-enter">
+    <div className="flex flex-col min-h-screen">
       <OnboardingHeader step={1} backHref="/" />
 
       <div className="flex-1 pb-32 overflow-y-auto">

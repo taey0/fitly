@@ -86,7 +86,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen pb-24 animate-page-enter">
+    <div className="flex flex-col min-h-screen pb-24">
       {/* Header */}
       <header className="px-6 pt-8 pb-6 border-b border-rule">
         <FitlyLogo />

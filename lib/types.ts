@@ -70,6 +70,7 @@ export interface Product {
   currency: string
   image: string
   category: ProductCategory
+  subcategory: ClothingType   // precise type for filtering (jeans ≠ trousers ≠ shorts)
   gender: Gender
   styles: StyleCategory[]
   fits: FitType[]

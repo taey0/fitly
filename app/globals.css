@@ -40,62 +40,68 @@ body {
    KEYFRAMES
    ═══════════════════════════════════════════════════════════════════ */
 
+/* Splash — hanger floats up + fades in on brand screen */
+@keyframes splashHangerIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.88); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
 /* Gentle page / wrapper fade */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Card entrance — starts below + slightly small, springs into place.
-   Inspired by staggered value-prop card animations (Alyx reference). */
+/* Card entrance — starts below + slightly small, springs into place */
 @keyframes cardUp {
-  from { opacity: 0; transform: translateY(32px) scale(0.95); }
-  to   { opacity: 1; transform: translateY(0)   scale(1); }
+  from { opacity: 0; transform: translateY(36px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
 }
 
 /* Content section — smooth decelerate */
 @keyframes contentUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Display heading — blurs in as it rises. Feels typographic. */
 @keyframes blurIn {
-  from { opacity: 0; filter: blur(6px); transform: translateY(10px); }
+  from { opacity: 0; filter: blur(8px); transform: translateY(12px); }
   to   { opacity: 1; filter: blur(0px); transform: translateY(0); }
 }
 
 /* Small element spring pop — chips, badges */
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.88); }
+  from { opacity: 0; transform: scale(0.84); }
   to   { opacity: 1; transform: scale(1); }
 }
 
-/* Step label — slides in from above on step change (Tapestry morph ref) */
+/* Step label — slides in from above on step change */
 @keyframes slideDown {
-  from { opacity: 0; transform: translateY(-6px); }
+  from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Product image reveal — subtle zoom out */
 @keyframes imageReveal {
-  from { opacity: 0; transform: scale(1.04); }
+  from { opacity: 0; transform: scale(1.05); }
   to   { opacity: 1; transform: scale(1); }
 }
 
 
 /* ═══════════════════════════════════════════════════════════════════
    ANIMATION UTILITY CLASSES
+   Durations tuned for a slow, deliberate, editorial feel.
    ═══════════════════════════════════════════════════════════════════ */
 
-.animate-page-enter   { animation: fadeUp       0.35s var(--ease-decel)  both; }
-.animate-card-up      { animation: cardUp       0.60s var(--ease-spring) both; will-change: transform, opacity; }
-.animate-content-up   { animation: contentUp    0.45s var(--ease-decel)  both; }
-.animate-blur-in      { animation: blurIn       0.55s var(--ease-decel)  both; }
-.animate-scale-in     { animation: scaleIn      0.40s var(--ease-spring) both; }
-.animate-slide-down   { animation: slideDown    0.28s var(--ease-decel)  both; }
-.animate-image-reveal { animation: imageReveal  0.60s var(--ease-decel)  both; }
-.animate-fade-up      { animation: fadeUp       0.30s ease               both; } /* legacy */
+.animate-page-enter   { animation: fadeUp       0.50s var(--ease-decel)  both; }
+.animate-card-up      { animation: cardUp       0.75s var(--ease-spring) both; will-change: transform, opacity; }
+.animate-content-up   { animation: contentUp    0.60s var(--ease-decel)  both; }
+.animate-blur-in      { animation: blurIn       0.75s var(--ease-decel)  both; }
+.animate-scale-in     { animation: scaleIn      0.50s var(--ease-spring) both; }
+.animate-slide-down   { animation: slideDown    0.38s var(--ease-decel)  both; }
+.animate-image-reveal { animation: imageReveal  0.80s var(--ease-decel)  both; }
+.animate-fade-up      { animation: fadeUp       0.45s ease               both; } /* legacy */
 
 
 /* ═══════════════════════════════════════════════════════════════════
