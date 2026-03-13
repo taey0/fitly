@@ -20,14 +20,14 @@ interface LogoProps {
 
 export function FitlyLogo({ size = 'default', showWordmark = true }: LogoProps) {
   const dims: Record<string, { w: number; h: number; fs: string }> = {
-    sm:      { w: 22, h: 17, fs: '10px' },
-    default: { w: 30, h: 23, fs: '11px' },
-    lg:      { w: 44, h: 34, fs: '15px' },
+    sm:      { w: 26, h: 20, fs: '13px' },
+    default: { w: 36, h: 28, fs: '17px' },
+    lg:      { w: 52, h: 40, fs: '23px' },
   }
   const { w, h, fs } = dims[size]
 
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-3">
       <svg
         width={w}
         height={h}
@@ -65,8 +65,8 @@ export function FitlyLogo({ size = 'default', showWordmark = true }: LogoProps) 
 
       {showWordmark && (
         <span
-          className="font-sans font-medium text-ink"
-          style={{ fontSize: fs, letterSpacing: '0.22em' }}
+          className="font-serif text-ink"
+          style={{ fontSize: fs, letterSpacing: '0.18em' }}
         >
           FITLY
         </span>

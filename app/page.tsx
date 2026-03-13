@@ -26,7 +26,7 @@ export default function WelcomePage() {
         }}
       >
         {/* Header */}
-        <header className="flex items-center px-6 pt-8 pb-6 animate-content-up">
+        <header className="flex items-center justify-center pt-8 pb-6 animate-content-up">
           <FitlyLogo />
         </header>
 
